@@ -13,17 +13,19 @@
 
 ## Phase 1: Foundation (Website + Admin)
 
-- [ ] Next.js 14 + TypeScript + Tailwind setup
-- [ ] Supabase project + Auth (email/phone OTP)
-- [ ] Database schema migration (all tables from DATA_MODEL)
-- [ ] RLS policies for all tables
-- [ ] Shared UI component library (violet/off-white theme)
+- [x] Next.js 14 + TypeScript + Tailwind setup
+- [ ] Supabase project + Auth (email/phone OTP) — **requires manual Supabase project creation**
+- [x] Database schema migration (all tables from DATA_MODEL) — `database/migrations/001_initial_schema.sql`
+- [x] RLS policies for all tables — `database/migrations/002_rls_policies.sql`
+- [x] Shared UI component library (violet/off-white theme) — `src/lib/theme.ts`, `src/app/globals.css`
+- [x] Database functions & triggers — `database/migrations/003_functions_triggers.sql`
+- [x] Seed script with 8 categories, 40 products, 100 orders — `scripts/seed.ts`
 - [ ] CI pipeline (lint, typecheck, test)
 - [ ] Vercel preview deployments
 
 ## Phase 2: Storefront (Customer-Facing)
 
-- [ ] Home page with featured products
+- [x] Home page with featured products — `src/app/(storefront)/page.tsx`
 - [ ] Product listing + filtering
 - [ ] Product detail page (variant selector, images, add to cart)
 - [ ] Cart + Checkout (COD, UPI, prepaid)
@@ -34,8 +36,9 @@
 
 ## Phase 3: Admin Panel (Owner-Facing)
 
-- [ ] Owner login (Supabase Auth, magic link/OTP)
-- [ ] Dashboard: orders today, revenue, low stock, pending approvals
+- [x] Owner login (Supabase Auth, email/password) — `src/app/auth/login/page.tsx`
+- [x] Dashboard: orders today, revenue, low stock, pending approvals — `src/app/admin/page.tsx`
+- [x] Admin route protection (403 for non-admins) — `src/app/admin/layout.tsx`, `src/app/403/page.tsx`
 - [ ] Orders list + detail (status timeline, customer info, actions)
 - [ ] Order actions: confirm, ship, cancel, refund, print invoice
 - [ ] Products CRUD (name, description, price, images, variants)
@@ -99,7 +102,7 @@ gantt
     "Phase 0"           :done, p0, 2026-11-19, 1d
 
     section Website + Admin
-    "Phase 1 Foundation"     :p1, after p0, 14d
+    "Phase 1 Foundation"     :active, p1, after p0, 14d
     "Phase 2 Storefront"     :p2, after p1, 21d
     "Phase 3 Admin Panel"    :p3, after p2, 21d
     "Phase 4 Approvals UI"   :p4, after p3, 14d
@@ -120,16 +123,16 @@ gantt
 
 ```
 Phase 0: Repository Setup          [##########] 100% Done
-Phase 1: Foundation                [          ]   0%
-Phase 2: Storefront                [          ]   0%
-Phase 3: Admin Panel               [          ]   0%
-Phase 4: Approvals UI              [          ]   0%
-Phase 5: Polish & Harden           [          ]   0%
-Phase 6: Launch Prep               [          ]   0%
+Phase 1: Foundation                [#######---]  70%
+Phase 2: Storefront                [##--------]  15%
+Phase 3: Admin Panel               [##--------]  15%
+Phase 4: Approvals UI              [----------]   0%
+Phase 5: Polish & Harden           [----------]   0%
+Phase 6: Launch Prep               [----------]   0%
 ------------------------------------------------------------
-Order Agent                        [          ]   0%
-Audit Agent                        [          ]   0%
-Inventory Agent                    [          ]   0%
-Review & Support Agent             [          ]   0%
-Orchestrator                       [          ]   0%
+Order Agent                        [----------]   0%
+Audit Agent                        [----------]   0%
+Inventory Agent                    [----------]   0%
+Review & Support Agent             [----------]   0%
+Orchestrator                       [----------]   0%
 ```

@@ -26,12 +26,12 @@
 ## Phase 2: Storefront (Customer-Facing)
 
 - [x] Home page with featured products — `src/app/(storefront)/page.tsx`
-- [ ] Product listing + filtering
-- [ ] Product detail page (variant selector, images, add to cart)
-- [ ] Cart + Checkout (COD, UPI, prepaid)
-- [ ] Order confirmation page
+- [x] Product listing + filtering — `src/app/(storefront)/shop/page.tsx`, `src/components/storefront/CategoryFilter.tsx`
+- [x] Product detail page (variant selector, images, add to cart) — `src/app/(storefront)/product/[slug]/page.tsx`, `src/components/storefront/ProductDetail.tsx`
+- [x] Cart + Checkout (COD, Online) — `src/app/(storefront)/cart/page.tsx`, `src/app/(storefront)/checkout/page.tsx`, `src/context/CartContext.tsx`
+- [x] Order confirmation page — `src/app/(storefront)/order/[id]/page.tsx`
 - [ ] Order tracking (public, by order number + phone)
-- [ ] Responsive, mobile-first (Instagram traffic)
+- [x] Responsive, mobile-first (Instagram traffic)
 - [ ] SEO basics (meta, sitemap, structured data)
 
 ## Phase 3: Admin Panel (Owner-Facing)
@@ -124,7 +124,7 @@ gantt
 ```
 Phase 0: Repository Setup          [##########] 100% Done
 Phase 1: Foundation                [#######---]  70%
-Phase 2: Storefront                [##--------]  15%
+Phase 2: Storefront                [######----]  60%
 Phase 3: Admin Panel               [##--------]  15%
 Phase 4: Approvals UI              [----------]   0%
 Phase 5: Polish & Harden           [----------]   0%

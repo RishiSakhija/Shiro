@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from 'next'
+import { CartProvider } from '@/context/CartContext'
+import { Header } from '@/components/storefront/Header'
+import { CartDrawer } from '@/components/storefront/CartDrawer'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -55,7 +58,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen bg-shiro-offwhite-50 font-sans antialiased">
-        {children}
+        <CartProvider>
+          <Header />
+          <main>{children}</main>
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   )
